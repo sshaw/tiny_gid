@@ -91,6 +91,10 @@ To put that in 21st century speak: spaces will be replaced with `+` not `%20`.
 
 No support. Use GlobalID :)
 
+## See Also
+
+[shopify-gid](https://github.com/estrattonbailey/shopify-gid) - JavaScript encoder/decoder for GIDs returned from the Shopify Storefront API
+
 ## Author
 
 Skye Shaw [skye.shaw -AT- gmail.com]
