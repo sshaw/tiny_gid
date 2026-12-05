@@ -14,6 +14,12 @@ class TinyGID
       id = arguments.shift
       raise ArgumentError, "gid::#{name} requires an ID" unless id
 
+      # gid::Foo!(id) accepts a scalar ID or a global ID. A global ID is returned as-is.
+      if name.end_with?("!")
+        return id if id.is_a?(String) && id =~ REGEX
+        name = name.to_s.chomp("!")
+      end
+
       params = (arguments[0] || {}).dup
       raise TypeError, "gid::#{name} params must be a Hash. Received: #{params.class}" unless params.is_a?(Hash)
 

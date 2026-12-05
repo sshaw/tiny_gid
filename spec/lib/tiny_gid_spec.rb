@@ -61,6 +61,27 @@ RSpec.describe TinyGID do
     expect(tiny::Foo(123, :x => 123, :y => 456)).to eq "gid://shopify/Foo/123?x=123&y=456"
   end
 
+  describe "forced conversion method" do
+    subject { described_class.new("shopify") }
+
+    it "generates a global ID when given a scalar ID" do
+      expect(subject::Foo!(123)).to eq "gid://shopify/Foo/123"
+      expect(subject::Foo!(123, :x => 1)).to eq "gid://shopify/Foo/123?x=1"
+    end
+
+    it "returns the global ID as-is when given a global ID" do
+      expect(subject::Foo!("gid://shopify/Foo/123")).to eq "gid://shopify/Foo/123"
+      expect(subject::Foo!("gid://shopify/Foo/123?x=1")).to eq "gid://shopify/Foo/123?x=1"
+    end
+
+    it "works at the class level" do
+      described_class.app = "shopify"
+
+      expect(described_class::Foo!(123)).to eq "gid://shopify/Foo/123"
+      expect(described_class::Foo!("gid://shopify/Foo/123")).to eq "gid://shopify/Foo/123"
+    end
+  end
+
   describe ".gid" do
     it "uses the globally configured app name by default" do
       described_class.app = "shopify"
