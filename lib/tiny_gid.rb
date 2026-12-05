@@ -3,7 +3,7 @@
 require "uri"
 
 class TinyGID
-  VERSION = "0.1.2"
+  VERSION = "0.1.3"
   FORMAT = "gid://%s/%s/%s"
   REGEX = %r{\Agid://([^/]+)/([^/]+)/([^/?]+)(?:\?(.*?))?\z}
 

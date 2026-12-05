@@ -1,3 +1,7 @@
+v0.1.3  2026-12-05
+--------------------
+Add forced conversion methods, e.g., gid::Foo!(id), that accept a scalar ID or a global ID
+
 v0.1.2  2026-04-19
 --------------------
 Add #parse and #to_sc methods to TinyGID (were only class methods prior)
